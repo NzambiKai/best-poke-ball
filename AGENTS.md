@@ -7,6 +7,7 @@ Best Poké Ball is a static fan site. It recommends one to three Poké Balls for
 - `index.html` is the only page. `css/styles.css` is the site CSS. `site.webmanifest` names the home-screen icons.
 - `js/` is classic scripts, not modules. `index.html` loads them in this order: `balls.js`, `overrides.js`, `form-rules.js`, `catalog.js`, `matching.js`, `preferences.js`, `location.js`, `app.js`. They share the page's global scope.
 - `js/app.js` is the only DOM. The others do not touch the page.
+- The evolution section is hidden when the family has no line. The variants section is hidden when the species has no other kept form. Both use the same hidden-section treatment.
 - `data/pokemon.json`, `families.json`, and `palettes.json` are the dex, evolution graph, and regular/shiny colours. `form-bases.json` maps an omitted slug to the form the page should open. `source.json` records the sync.
 - `assets/home/` holds HOME sprites (regular, `shiny/`, `female/`) as WebP. `assets/items/` holds ball PNGs. `assets/icons/` holds the favicon and home-screen icons.
 - `scripts/` is not loaded by the site. `.cache/` and `review-sheets/` are gitignored.
@@ -38,6 +39,8 @@ node scripts/review-sheet.mjs --shiny [out-dir]
 
 `review-sheet.mjs` is a dev contact sheet. It scores with `js/matching.js` and draws by running `scripts/review-draw.py` (Pillow reads JSON on stdin). With no out-dir it writes `review-sheets/`.
 
+`build-icons.py` needs Pillow. It fetches the 90×90 Dream World Poké Ball from the sprites commit in `data/source.json`, and falls back to `assets/items/poke-ball.png` if that fetch fails.
+
 ## Product rules
 
 - Balls come from the scorer in `js/matching.js`. Colour qualifies a ball. Type tags only break a close tie. Show 1 to 3 balls. `js/overrides.js` is a full replacement list and it ships empty. Leave it empty unless no general weight can fix a form.
@@ -46,7 +49,8 @@ node scripts/review-sheet.mjs --shiny [out-dir]
 - The sync drops battle-only forms (Mega, Gigantamax, Primal, Totem, and the other forms in `isCatalogueExcluded`), Minior's colour cores, and Arceus's `???` type before it downloads a sprite. Arceus's real type forms, including the unsuffixed Normal form, and every Silvally form stay. Regional, female, and cosmetic forms stay.
 - The seven cap Pikachu forms are `shinyLocked` in `js/form-rules.js`. Partner Cap is not. A locked form keeps the regular art and shows the Shiny-locked badge.
 - A saved slug or an incoming `#slug` for a removed form must load its base form through `catalog.resolve()`, which reads `data/form-bases.json`.
-- Browsing must not write `#slug` or `?shiny=` into the address bar. `js/location.js` reads an incoming link once, then `clearBrowseUrl()` restores the plain URL. Do not add a copy-link or share button. Preferences stay in `js/preferences.js` (`localStorage` only). A first visit with nothing saved is Bulbasaur, Shiny off.
+- Browsing must not write `#slug` or `?shiny=` into the address bar. `js/location.js` reads an incoming link once, then `clearBrowseUrl()` restores the plain URL. Do not add a copy-link or share button.
+- Preferences stay in `js/preferences.js` (`localStorage` only). A first visit with nothing saved is Bulbasaur, Shiny off. An incoming `?shiny=1` turns Shiny on for that load; any other value turns it off. The choice is saved, then the query is removed.
 
 ## Repo
 
