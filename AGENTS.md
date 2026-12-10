@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Best Poké Ball is a static fan site. It recommends one to three Poké Balls for a Pokémon form by colour, and GitHub Pages serves it from `main` (`.github/workflows/pages.yml`). It is not affiliated with Nintendo, Game Freak, or The Pokémon Company.
+Best Poké Ball is a static fan site. It recommends one to three Poké Balls for a Pokémon form by colour. GitHub Pages serves the repo root from `main` (`.github/workflows/pages.yml`, on push to `main` or `workflow_dispatch`). `.nojekyll` is present, so Pages does not run Jekyll. The site is not affiliated with Nintendo, Game Freak, or The Pokémon Company.
 
 ## Layout
 
