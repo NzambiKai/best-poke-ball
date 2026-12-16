@@ -8,7 +8,7 @@ Best Poké Ball is not affiliated with Nintendo, Game Freak, or The Pokémon Com
 
 Serve the repository root with any static file server and open the page it prints in a browser.
 
-The page is static and suited to GitHub Pages. Pokémon data and artwork are in this repository. Bootstrap and the fonts still load from their CDNs, so viewing the layout needs a network connection for those.
+The page is static and suited to GitHub Pages. Pokémon data, artwork, Bootstrap, and the fonts are in this repository. Viewing the layout does not need a network connection.
 
 ## Sync the Pokédex
 
@@ -51,6 +51,6 @@ Pokémon artwork and ball icons in `assets/` come from the [PokeAPI sprites](htt
 
 Names, National Dex numbers, evolution chains, and form names follow [PokeAPI](https://pokeapi.co/). PokeAPI's code and compilation are BSD-3-Clause. Pokémon and Pokémon character names are trademarks of Nintendo.
 
-HOME sprites are stored as WebP at quality 90. Ball icons, including the favicon, stay PNG. [Bootstrap 5.3.9](https://github.com/twbs/bootstrap) and the Fredoka and Nunito fonts stay on their CDNs. The page does not call PokeAPI or raw.githubusercontent.com while you use it.
+HOME sprites are stored as WebP at quality 90. Ball icons, including the favicon, stay PNG. Bootstrap 5.3.9's CSS is in `assets/vendor/bootstrap/` under the MIT license. Fredoka and Nunito, latin subset, are in `assets/vendor/fonts/` under the SIL Open Font License. The page does not load Bootstrap's JavaScript, and it does not call PokeAPI, a CDN, or raw.githubusercontent.com while you use it.
 
 This project is a fan work and is not affiliated with Nintendo, Game Freak, or The Pokémon Company.

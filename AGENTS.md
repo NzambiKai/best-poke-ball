@@ -10,6 +10,7 @@ Best Poké Ball is a static fan site. It recommends one to three Poké Balls for
 - The evolution section is hidden when the family has no line. The variants section is hidden when the species has no other kept form. Both use the same hidden-section treatment.
 - `data/pokemon.json`, `families.json`, and `palettes.json` are the dex, evolution graph, and regular/shiny colours. `form-bases.json` maps an omitted slug to the form the page should open. `source.json` records the sync.
 - `assets/home/` holds HOME sprites (regular, `shiny/`, `female/`) as WebP. `assets/items/` holds ball PNGs. `assets/icons/` holds the favicon and home-screen icons.
+- `assets/vendor/bootstrap/` is Bootstrap 5.3.9's minified CSS and its MIT license. `assets/vendor/fonts/` is the latin Fredoka and Nunito files, `fonts.css`, and each font's OFL license.
 - `scripts/` is not loaded by the site. `.cache/` and `review-sheets/` are gitignored.
 
 ## Conventions
@@ -18,14 +19,14 @@ Best Poké Ball is a static fan site. It recommends one to three Poké Balls for
 - `"use strict"`, a short file comment, 2-space indent, double quotes, `camelCase` functions, `UPPER_SNAKE` constants.
 - `loadCatalog()` fetches the four JSON files with relative URLs. Keep those URLs relative so they work under `/best-poke-ball/`.
 - Hand-edited, and never rewritten by the sync: `js/balls.js`, `js/overrides.js`, `js/form-rules.js`.
-- Bootstrap 5.3.9 is the only UI framework. There is no app framework and no bundler.
-- Pokémon artwork, dex JSON, ball icons, and site icons are files in the repo. The open page does not call PokeAPI. Bootstrap and the Fredoka and Nunito stylesheets are still loaded from CDNs in `index.html`. Do not add another CDN or a runtime fetch, and do not pretend those two are already local.
+- Bootstrap 5.3.9 is the only UI framework. There is no app framework and no bundler. The page loads its CSS from `assets/vendor/bootstrap/`. It does not load Bootstrap's JavaScript. Nothing on the page uses it.
+- Pokémon artwork, dex JSON, ball icons, site icons, Bootstrap, and the fonts are files in the repo. The open page does not call PokeAPI or a CDN. Do not add one.
 
 ## Commands
 
 There is no test runner, linter, or `package.json`.
 
-Serve the repo root with any static file server and open the page it prints. Bootstrap and the fonts need a network connection.
+Serve the repo root with any static file server and open the page it prints. The layout does not need a network connection.
 
 ```bash
 sudo apt-get install webp          # cwebp and dwebp, for the sync only
